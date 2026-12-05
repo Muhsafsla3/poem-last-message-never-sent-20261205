@@ -38,9 +38,22 @@ on anything that mattered.
 OUTPUT_PATH = Path("/output/entry.txt")
 
 
+def validate_entry(text: str) -> str:
+    """Return the poem unchanged after a basic sanity check."""
+    if not text or not text.endswith("\n"):
+        raise ValueError("poem must be non-empty and end with a newline")
+    return text
+
+
+def write_entry(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
 def main() -> None:
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(POEM, encoding="utf-8")
+    # Validate first, then write the exact poem text to the entry file.
+    entry = validate_entry(POEM)
+    write_entry(OUTPUT_PATH, entry)
 
 
 if __name__ == "__main__":
